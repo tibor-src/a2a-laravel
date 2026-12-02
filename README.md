@@ -6,9 +6,9 @@ The package follows [nunomaduro/skeleton-php](https://github.com/nunomaduro/skel
 
 ## Requirements
 
-- PHP 8.5+
+- PHP 8.5 or 8.6
 - Laravel 12 or 13 (the versions [`laravel/ai`](https://github.com/laravel/ai) supports)
-- [`tibor-src/a2a-php`](https://github.com/tibor-src/a2a-php) ^0.1.0
+- [`tibor-src/a2a-php`](https://github.com/tibor-src/a2a-php) ^0.1.1
 
 ## Installation
 
@@ -16,12 +16,11 @@ The package follows [nunomaduro/skeleton-php](https://github.com/nunomaduro/skel
 composer require tibor-src/a2a-laravel
 ```
 
-Until both packages are on Packagist, add the GitHub repositories:
+`tibor-src/a2a-php` is on Packagist. Until this Laravel package is listed, add its GitHub repository:
 
 ```json
 {
     "repositories": [
-        { "type": "vcs", "url": "https://github.com/tibor-src/a2a-php.git" },
         { "type": "vcs", "url": "https://github.com/tibor-src/a2a-laravel.git" }
     ]
 }
@@ -99,6 +98,8 @@ php artisan a2a:cards:fetch research
 | `a2a.auth.enabled` | `false` | Require the configured guard (Sanctum by default, Passport via `a2a.auth.guard`) |
 | `a2a.auth.abilities` | `[]` | Map skill ids to token abilities (`tokenCan`) |
 
+When `A2A_AUTH=true` / `a2a.auth.enabled` is true, `Route::a2a()` attaches `AuthenticateA2A` to the A2A RPC routes automatically. Unauthenticated or invalid-token requests then receive `401`. `/.well-known/agent-card.json` stays public so agents can be discovered without a token; `GET /extendedAgentCard` is protected. Extra middleware can still be added via `a2a.middleware` or `Route::a2a($prefix, $middleware)`.
+
 ```bash
 php artisan a2a:prune --days=14
 ```
@@ -135,7 +136,7 @@ A2A_QUEUE=1 composer test:tck
 php artisan a2a:tck --dry-run
 ```
 
-gRPC is not implemented (same as `a2a-php` v0.1.0).
+gRPC is not implemented (same as `a2a-php` v0.1.1).
 
 ## Development
 
