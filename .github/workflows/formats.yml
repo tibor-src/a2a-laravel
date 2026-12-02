@@ -8,8 +8,12 @@ permissions:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        php: [8.5, 8.6]
 
-    name: Formats P8.5 - ubuntu-latest
+    name: Formats P${{ matrix.php }} - ubuntu-latest
 
     steps:
 
@@ -19,7 +23,7 @@ jobs:
     - name: Setup PHP
       uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
       with:
-        php-version: 8.5
+        php-version: ${{ matrix.php }}
         extensions: dom, mbstring, zip, sqlite, pdo_sqlite, fileinfo
         coverage: pcov
 
@@ -32,8 +36,8 @@ jobs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
       with:
         path: ${{ steps.composer-cache.outputs.dir }}
-        key: dependencies-php-8.5-os-ubuntu-latest-composer-${{ hashFiles('composer.json') }}
-        restore-keys: dependencies-php-8.5-os-ubuntu-latest-composer-
+        key: dependencies-php-${{ matrix.php }}-os-ubuntu-latest-composer-${{ hashFiles('composer.json') }}
+        restore-keys: dependencies-php-${{ matrix.php }}-os-ubuntu-latest-composer-
 
     - name: Install Composer dependencies
       run: composer update --prefer-stable --no-interaction --prefer-dist
@@ -49,3 +53,7 @@ jobs:
 
     - name: Refactor Checks
       run: composer test:refactor
+
+    - name: Mutation Tests
+      if: matrix.php == '8.5'
+      run: composer test:mutate

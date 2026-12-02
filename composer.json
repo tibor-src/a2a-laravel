@@ -25,15 +25,16 @@
         "laravel/ai": "^1.4",
         "nyholm/psr7": "^1.8",
         "symfony/psr-http-message-bridge": "^7.2|^8.0",
-        "tibor-src/a2a-php": "^0.1.0"
+        "tibor-src/a2a-php": "^0.1.1"
     },
     "require-dev": {
-        "guzzlehttp/guzzle": "^7.9",
+        "guzzlehttp/guzzle": "^8.6",
         "larastan/larastan": "^3.0",
         "laravel/pint": "^1.29.3",
         "orchestra/testbench": "^10.6|^11.0",
         "pestphp/pest": "^5.0.0",
         "pestphp/pest-plugin-laravel": "^5.0",
+        "pestphp/pest-plugin-mutate": "^5.0.0",
         "pestphp/pest-plugin-phpstan": "^5.0.0",
         "pestphp/pest-plugin-rector": "^5.0.0",
         "pestphp/pest-plugin-type-coverage": "^5.0.0",
@@ -46,12 +47,6 @@
         "laravel/horizon": "Monitor A2A queued execution",
         "laravel/mcp": "Optional MCP server for the same Laravel AI agent (not bundled in v0.1.0)"
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/tibor-src/a2a-php.git"
-        }
-    ],
     "autoload": {
         "psr-4": {
             "TiborSrc\\A2A\\Laravel\\": "src/"
@@ -97,6 +92,7 @@
         "test:refactor": "rector --dry-run",
         "test:unit": "pest --coverage --exactly=100",
         "test:types": "phpstan --memory-limit=1G",
+        "test:mutate": "pest --mutate --everything --covered-only --parallel --min=50",
         "test:tck": "php scripts/tck.php",
         "test": [
             "@test:lint",

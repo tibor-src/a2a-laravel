@@ -50,17 +50,44 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * @param  array<string, mixed>  $params
+     * @param  array<string, string>  $headers
      */
-    protected function jsonRpc(string $method, array $params = [], mixed $id = 1): TestResponse
+    protected function jsonRpc(string $method, array $params = [], mixed $id = 1, array $headers = []): TestResponse
     {
-        return $this->call('POST', '/', [], [], [], [
+        $server = [
             'CONTENT_TYPE' => 'application/json',
             'HTTP_'.Protocol::VERSION_HEADER => Protocol::VERSION,
-        ], json_encode([
+        ];
+
+        if (isset($headers['Authorization'])) {
+            $server['HTTP_AUTHORIZATION'] = $headers['Authorization'];
+        }
+
+        return $this->call('POST', '/', [], [], [], $server, json_encode([
             'jsonrpc' => '2.0',
             'id' => $id,
             'method' => $method,
             'params' => $params,
         ], JSON_THROW_ON_ERROR));
+    }
+
+    /**
+     * @param  array<string, string>  $headers
+     */
+    protected function a2aHttp(string $method, string $uri, ?string $body = null, array $headers = []): TestResponse
+    {
+        $server = [
+            'HTTP_'.Protocol::VERSION_HEADER => Protocol::VERSION,
+        ];
+
+        if ($body !== null) {
+            $server['CONTENT_TYPE'] = Protocol::HTTP_JSON_CONTENT_TYPE;
+        }
+
+        if (isset($headers['Authorization'])) {
+            $server['HTTP_AUTHORIZATION'] = $headers['Authorization'];
+        }
+
+        return $this->call($method, $uri, [], [], [], $server, $body);
     }
 }
