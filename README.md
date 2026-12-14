@@ -7,7 +7,7 @@ The package follows [nunomaduro/skeleton-php](https://github.com/nunomaduro/skel
 ## Requirements
 
 - PHP 8.5 or 8.6
-- Laravel 12 or 13 (the versions [`laravel/ai`](https://github.com/laravel/ai) supports)
+- Laravel 12 or 13 (the versions [`laravel/ai`](https://github.com/laravel/ai) supports; verified against **v1.6.0**)
 - [`tibor-src/a2a-php`](https://github.com/tibor-src/a2a-php) ^0.1.1
 
 ## Installation
@@ -87,7 +87,7 @@ php artisan a2a:cards:fetch
 php artisan a2a:cards:fetch research
 ```
 
-`A2A::client($url)` returns the core SDK client. Conversation `contextId` values are passed through to Laravel AI `RemembersConversations::continue()` when the served agent implements that interface.
+`A2A::client($url)` returns the core SDK client. Conversation `contextId` values are passed through to Laravel AI `RemembersConversations::continue()` when the served agent implements that interface. Incoming A2A `image/*` and `audio/*` file parts are passed to the agent as `Base64Image` and `Base64Audio` attachments.
 
 ## Queues, storage, auth
 

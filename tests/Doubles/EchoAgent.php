@@ -32,6 +32,8 @@ final class EchoAgent implements Agent, HasSkills, HasStructuredOutput, HasTools
 {
     public static ?\Closure $onStream = null;
 
+    public array $attachments = [];
+
     private ?string $conversationId = null;
 
     public function instructions(): string
@@ -46,7 +48,8 @@ final class EchoAgent implements Agent, HasSkills, HasStructuredOutput, HasTools
         ?string $model = null,
         ?int $timeout = null,
     ): AgentResponse {
-        unset($attachments, $provider, $model, $timeout);
+        $this->attachments = array_values($attachments);
+        unset($provider, $model, $timeout);
         $text = is_string($prompt) ? $prompt : 'echo';
 
         if ($text === 'structured') {
@@ -67,7 +70,8 @@ final class EchoAgent implements Agent, HasSkills, HasStructuredOutput, HasTools
         ?string $model = null,
         ?int $timeout = null,
     ): StreamableAgentResponse {
-        unset($attachments, $provider, $model, $timeout);
+        $this->attachments = array_values($attachments);
+        unset($provider, $model, $timeout);
         $text = is_string($prompt) ? $prompt : 'echo';
 
         $onStream = self::$onStream;

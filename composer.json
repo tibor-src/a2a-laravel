@@ -45,7 +45,7 @@
         "laravel/sanctum": "Map A2A HTTP bearer security schemes to Sanctum tokens and abilities",
         "laravel/passport": "Use Passport as the A2A bearer guard via a2a.auth.guard",
         "laravel/horizon": "Monitor A2A queued execution",
-        "laravel/mcp": "Optional MCP server for the same Laravel AI agent (not bundled in v0.1.0)"
+        "laravel/mcp": "Optional MCP server for the same Laravel AI agent (not bundled; laravel/mcp v1.4.0 does not change this package)"
     },
     "autoload": {
         "psr-4": {

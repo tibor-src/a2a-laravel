@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.1.2] - 2026-12-14
+
+### Added
+- Map A2A `audio/*` file parts onto `Laravel\Ai\Files\Base64Audio` when serving a Laravel AI agent. Matches laravel/ai 1.6.0 audio attachments on the OpenAI-compatible driver, and the agent card already advertising `audio/mpeg` as an input mode.
+
+### Changed
+- Verified against [`laravel/ai`](https://github.com/laravel/ai) **v1.6.0** (released 2026-12-08). Composer constraint stays `^1.4`; the lockfile pins 1.6.0.
+- Composer updates within existing semver constraints.
+
+### Notes
+- A2A specification remains **v1.0.1** (protocol `1.0`). `v1.1.0-rc` is not a stable release and was not implemented.
+- laravel/ai 1.5.0 and 1.6.0 add Open Responses and Laravel Cloud providers plus gateway/stream fixes. `Agent`, `Tool`, stream events, and message contracts used by this package did not change.
+- Optional [`laravel/mcp`](https://github.com/laravel/mcp) **v1.4.0** (2026-12-10) is still only a Composer suggestion. This package does not depend on MCP; Skill::make() and embedded resources there do not affect the A2A bridge.
+
 ## [0.1.1] - 2026-12-02
 
 ### Added

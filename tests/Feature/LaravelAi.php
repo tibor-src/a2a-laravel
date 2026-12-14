@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\JsonSchema\JsonSchemaTypeFactory;
+use Laravel\Ai\Files\Base64Audio;
+use Laravel\Ai\Files\Base64Image;
 use Laravel\Ai\Tools\Request;
 use Tests\Doubles\EchoAgent;
 use TiborSrc\A2A\Id;
@@ -90,7 +92,8 @@ it('maps structured output to a data part artifact', function (): void {
 });
 
 it('maps image parts to laravel ai attachments', function (): void {
-    $this->app->instance(EchoAgent::class, new EchoAgent);
+    $agent = new EchoAgent;
+    $this->app->instance(EchoAgent::class, $agent);
     $executor = new LaravelAiExecutor($this->app, EchoAgent::class, $this->app->make(EventLog::class));
     $task = new Task(Id::uuid(), TaskStatus::now(TaskState::Submitted), Id::uuid());
     $queue = new EventQueue;
@@ -103,7 +106,31 @@ it('maps image parts to laravel ai attachments', function (): void {
         $task,
     ), $queue);
 
-    expect($queue->events())->not->toBeEmpty();
+    expect($queue->events())->not->toBeEmpty()
+        ->and($agent->attachments)->toHaveCount(1)
+        ->and($agent->attachments[0])->toBeInstanceOf(Base64Image::class);
+});
+
+it('maps audio parts to laravel ai attachments', function (): void {
+    $agent = new EchoAgent;
+    $this->app->instance(EchoAgent::class, $agent);
+    $executor = new LaravelAiExecutor($this->app, EchoAgent::class, $this->app->make(EventLog::class));
+    $task = new Task(Id::uuid(), TaskStatus::now(TaskState::Submitted), Id::uuid());
+    $queue = new EventQueue;
+    $executor->execute(new RequestContext(
+        new Message(Id::uuid(), Role::User, [
+            Part::text('hear'),
+            new Part(raw: 'mp3-bytes', mediaType: 'audio/mpeg'),
+            new Part(raw: 'png-bytes', mediaType: 'image/png'),
+            new Part(url: 'https://example.com/a.mp3', mediaType: 'audio/mpeg'),
+        ], $task->contextId, $task->id),
+        $task,
+    ), $queue);
+
+    expect($queue->events())->not->toBeEmpty()
+        ->and($agent->attachments)->toHaveCount(2)
+        ->and($agent->attachments[0])->toBeInstanceOf(Base64Audio::class)
+        ->and($agent->attachments[1])->toBeInstanceOf(Base64Image::class);
 });
 
 it('cancels a streaming laravel ai task mid-stream', function (): void {

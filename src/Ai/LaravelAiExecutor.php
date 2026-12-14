@@ -7,6 +7,7 @@ namespace TiborSrc\A2A\Laravel\Ai;
 use Illuminate\Contracts\Container\Container;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\RemembersConversations;
+use Laravel\Ai\Files\Base64Audio;
 use Laravel\Ai\Files\Base64Image;
 use Laravel\Ai\Responses\StructuredAgentResponse;
 use Laravel\Ai\Streaming\Events\TextDelta;
@@ -140,7 +141,7 @@ final readonly class LaravelAiExecutor implements AgentExecutor
     }
 
     /**
-     * @return list<object>
+     * @return list<Base64Audio|Base64Image>
      */
     private function attachments(Message $message): array
     {
@@ -153,8 +154,16 @@ final readonly class LaravelAiExecutor implements AgentExecutor
 
             $media = $part->mediaType ?? '';
 
-            if ($part->raw !== null && str_starts_with($media, 'image/')) {
+            if ($part->raw === null) {
+                continue;
+            }
+
+            if (str_starts_with($media, 'image/')) {
                 $files[] = new Base64Image(base64_encode($part->raw), $media);
+            }
+
+            if (str_starts_with($media, 'audio/')) {
+                $files[] = new Base64Audio(base64_encode($part->raw), $media);
             }
         }
 
