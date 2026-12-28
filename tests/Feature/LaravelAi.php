@@ -21,6 +21,7 @@ use TiborSrc\A2A\Types\ListTasksRequest;
 use TiborSrc\A2A\Types\Message;
 use TiborSrc\A2A\Types\Part;
 use TiborSrc\A2A\Types\Role;
+use TiborSrc\A2A\Types\SendMessageRequest;
 use TiborSrc\A2A\Types\Task;
 use TiborSrc\A2A\Types\TaskState;
 use TiborSrc\A2A\Types\TaskStatus;
@@ -226,6 +227,19 @@ it('exposes a remote a2a agent as a laravel ai tool', function (): void {
     $schema = $tool->schema(new JsonSchemaTypeFactory);
     expect($schema)->toHaveKey('task');
     $fake->assertSent('https://agent.example');
+});
+
+it('sends each remote agent tool call as its own a2a message', function (): void {
+    config(['a2a.agents.remote' => 'https://agent.example']);
+    $fake = A2A::fake()->respondWithText('https://agent.example', 'ok');
+    $tool = A2A::tool('remote');
+
+    expect($tool->handle(new Request(['task' => 'one'])))->toBe('ok')
+        ->and($tool->handle(new Request(['task' => 'two'])))->toBe('ok');
+
+    $fake->assertSentCount(2);
+    $fake->assertSent('https://agent.example', fn (SendMessageRequest $sent): bool => $sent->message->parts[0]->text === 'one');
+    $fake->assertSent('https://agent.example', fn (SendMessageRequest $sent): bool => $sent->message->parts[0]->text === 'two');
 });
 
 it('lists and refreshes configured agent cards', function (): void {

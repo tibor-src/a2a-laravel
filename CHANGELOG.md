@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.1.3] - 2026-12-28
+
+### Changed
+- Verified against [`laravel/ai`](https://github.com/laravel/ai) **v1.7.0** (released 2026-12-18). Composer constraint stays `^1.4`; the lockfile pins 1.7.0.
+- Composer updates within existing semver constraints.
+
+### Notes
+- A2A specification remains **v1.0.1** (protocol `1.0`). `v1.1.0-rc` is not a stable release and was not implemented.
+- laravel/ai 1.7.0 adds Bedrock conversation cache points, agent-guidance docs, store-fake file-id matching, isolated sub-agent conversations, unescaped Unicode in conversation JSON, queued remote-audio transcription, Responses finish-reason mapping, and Laravel Cloud embeddings/decisions. Streamed-step raw provider usage was added then reverted. `Agent`, `Tool`, stream events, and message contracts used by this package did not change. Serving a Laravel AI agent over A2A, mapping `image/*`/`audio/*` file parts, and exposing a remote A2A agent as a `Tool` needed no code port.
+- Optional [`laravel/mcp`](https://github.com/laravel/mcp) remains **v1.4.0** and is still only a Composer suggestion. This package does not depend on MCP.
+
 ## [0.1.2] - 2026-12-14
 
 ### Added

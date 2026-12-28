@@ -7,7 +7,7 @@ The package follows [nunomaduro/skeleton-php](https://github.com/nunomaduro/skel
 ## Requirements
 
 - PHP 8.5 or 8.6
-- Laravel 12 or 13 (the versions [`laravel/ai`](https://github.com/laravel/ai) supports; verified against **v1.6.0**)
+- Laravel 12 or 13 (the versions [`laravel/ai`](https://github.com/laravel/ai) supports; verified against **v1.7.0**)
 - [`tibor-src/a2a-php`](https://github.com/tibor-src/a2a-php) ^0.1.1
 
 ## Installation

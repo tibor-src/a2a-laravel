@@ -25,7 +25,7 @@ Clone your fork, then install the dev dependencies:
 composer install
 ```
 
-Until `tibor-src/a2a-php` is on Packagist, Composer uses the GitHub VCS repository listed in `composer.json`.
+`tibor-src/a2a-php` is on Packagist (`^0.1.1`). Until this Laravel package is listed, consuming apps add its GitHub VCS repository (see the README).
 
 ## Lint
 
